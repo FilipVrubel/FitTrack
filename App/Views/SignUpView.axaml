@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:App.ViewModels"
+             x:DataType="vm:SignUpViewModel"
+             x:Class="App.Views.SignUpView">
+    
+        <StackPanel Margin="20" Spacing="10">
+            <TextBlock Text="Sign Up" FontSize="24" HorizontalAlignment="Center"/>
+            <TextBox Watermark="Email"
+                     Width="250"
+                     HorizontalAlignment="Center"
+                     Text="{Binding Email}" />
+            <TextBox Watermark="Password" 
+                     PasswordChar="●" 
+                     Width="250"
+                     HorizontalAlignment="Center"
+                     Text="{Binding Password}" />
+            <Button Content="Sign Up"
+                    HorizontalAlignment="Center"
+                    Command="{Binding SignUpCommand}" />
+            <TextBlock HorizontalAlignment="Center"
+                       Text="{Binding StatusMessage}" Foreground="Green"/>
+            <Button Content="Back to log in"
+                    HorizontalAlignment="Center"
+                    Command="{Binding GoToLoginCommand}" />
+        </StackPanel>
+
+</UserControl>
