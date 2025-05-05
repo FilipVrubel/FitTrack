@@ -1,11 +1,23 @@
 <UserControl
-    x:Class="App.Views.StatsView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    d:DesignWidth="800" d:DesignHeight="450"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    d:DesignWidth="800" d:DesignHeight="450">
+    x:DataType="vm:HomePageViewModel"
+    x:Class="App.Views.HomePageView"
+    xmlns:vm="clr-namespace:App.ViewModels">
     
-    <TextBlock Text="Stats View" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    <Grid RowDefinitions="*" ColumnDefinitions="*">
+        
+        <Grid Grid.Row="0" ColumnDefinitions="*,*" Margin="50">
+            <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="20">
+                <Button Content="Gym" Command="{Binding GoToGymCommand}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="20" Grid.Column="1">
+                <Button Content="Run" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+
 </UserControl>

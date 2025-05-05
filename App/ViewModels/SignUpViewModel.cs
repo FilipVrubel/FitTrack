@@ -44,11 +44,13 @@ public partial class SignUpViewModel : ViewModelBase
             StatusMessage = "User already exists.";
             return;
         }
-
-        // Hash password
-        PasswordHasher.CreatePasswordHash(Password, out var hash, out var salt);
-
-        // Create and save user
+        
+        (byte[] hash, byte[] salt) = await Task.Run(() =>
+        {
+            PasswordHasher.CreatePasswordHash(Password, out var h, out var s);
+            return (h, s);
+        });
+        
         var newUser = new User
         {
             Email = Email,

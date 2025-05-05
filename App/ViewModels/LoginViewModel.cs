@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Threading.Tasks;
 using App.Models;
+using Avalonia.Controls;
 using Microsoft.EntityFrameworkCore;
 
 namespace App.ViewModels;
@@ -30,6 +31,11 @@ public partial class LoginViewModel : ViewModelBase
     {
         _main.ShowSignUp();
     }
+
+    private void GoToHomePage()
+    {
+        _main.ShowHomePage();
+    }
     
     [RelayCommand]
     private async Task LoginAsync()
@@ -46,12 +52,13 @@ public partial class LoginViewModel : ViewModelBase
             return;
         }
 
-        if (!PasswordHasher.VerifyPassword(Password, user.PasswordHash, user.PasswordSalt))
+        if (!(await Task.Run(() => PasswordHasher.VerifyPassword(Password, user.PasswordHash, user.PasswordSalt))))
         {
             StatusMessage = "Incorrect password.";
-            return;
         }
-
-        StatusMessage = "Login successful!";
+        else
+        {
+            _main.OnLoginSuccess();
+        }
     }
 }

@@ -25,11 +25,9 @@ public class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         base.OnFrameworkInitializationCompleted();
-
-        // We initialize the MainWindow here and set the DataContext for it
+        
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Set MainWindow to the login view initially
             desktop.MainWindow = new MainWindow
             {
                 DataContext = new MainWindowViewModel() // MainWindowViewModel is where navigation logic occurs

@@ -3,13 +3,13 @@ using Avalonia.Markup.Xaml;
 
 namespace App.Views;
 
-public partial class StatsView : UserControl
+public partial class RunCreateView : UserControl
 {
-    public StatsView()
+    public RunCreateView()
     {
         InitializeComponent();
     }
-
+    
     private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
