@@ -17,8 +17,13 @@
     </Design.DataContext>
     
     <DockPanel>
-        <views:MenuBarView DockPanel.Dock="Top"/>
-        <ContentControl Content="{Binding CurrentViewModel}"/>
-    </DockPanel>    
-    
+        <ContentControl DockPanel.Dock="Top"
+                         IsVisible="{Binding IsLoggedIn}">
+            <views:MenuBarView DataContext="{Binding}" />
+        </ContentControl>
+
+
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </DockPanel>
+
 </Window>       

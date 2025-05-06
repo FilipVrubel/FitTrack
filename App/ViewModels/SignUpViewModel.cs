@@ -22,12 +22,7 @@ public partial class SignUpViewModel : ViewModelBase
     {
         _main = main;
     }
-
-    [RelayCommand]
-    private void GoToLogin()
-    {
-        _main.ShowLogin();
-    }
+    
     
     [RelayCommand]
     private async Task SignUpAsync()
@@ -62,5 +57,6 @@ public partial class SignUpViewModel : ViewModelBase
         await context.SaveChangesAsync();
 
         StatusMessage = "User created successfully!";
+        _main.ShowHomePage();
     }
 }

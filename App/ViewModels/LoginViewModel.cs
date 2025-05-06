@@ -1,9 +1,13 @@
-using System;   
+using System;
+using System.Reflection.Metadata;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Threading.Tasks;
 using App.Models;
+using App.Views;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Microsoft.EntityFrameworkCore;
 
 namespace App.ViewModels;
@@ -20,21 +24,10 @@ public partial class LoginViewModel : ViewModelBase
     private string statusMessage;
     
     private readonly MainWindowViewModel _main;
-
+    
     public LoginViewModel(MainWindowViewModel main)
     {
         _main = main;
-    }
-
-    [RelayCommand]
-    private void GoToSignUp()
-    {
-        _main.ShowSignUp();
-    }
-
-    private void GoToHomePage()
-    {
-        _main.ShowHomePage();
     }
     
     [RelayCommand]
@@ -58,7 +51,7 @@ public partial class LoginViewModel : ViewModelBase
         }
         else
         {
-            _main.OnLoginSuccess();
+            _main.ShowHomePage();
         }
     }
 }
