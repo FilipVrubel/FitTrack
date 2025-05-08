@@ -15,7 +15,7 @@
                 <Button Content="Gym" Command="{Binding GoToGymCommand}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="20" Grid.Column="1">
-                <Button Content="Run" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Button Content="Run" Command="{Binding GoToRunCommand}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
         </Grid>
     </Grid>

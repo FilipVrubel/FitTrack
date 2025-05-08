@@ -7,7 +7,7 @@ public class GymSet
     public string ExerciseName { get; set; }
     public int Sets { get; set; }
     public int Reps { get; set; }
-    public float Weight { get; set; }
+    public decimal Weight { get; set; }
 
     public Workout? Workout { get; set; }
 }

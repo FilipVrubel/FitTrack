@@ -13,4 +13,7 @@ public partial class HomePageViewModel : ViewModelBase
     
     [RelayCommand]
     public void GoToGym() => _main.ShowGym();
+    
+    [RelayCommand]
+    public void GoToRun() => _main.ShowRun();
 }

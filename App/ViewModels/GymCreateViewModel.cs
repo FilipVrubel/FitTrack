@@ -10,60 +10,57 @@ namespace App.ViewModels;
 
 public partial class GymCreateViewModel : ViewModelBase
 {
-    [ObservableProperty] private string _exerciseName;
-    [ObservableProperty] private string _sets;
-    [ObservableProperty] private string _reps;
-    [ObservableProperty] private string _weight;
-    [ObservableProperty] private DateTime _currentDate = DateTime.Today;
+    [ObservableProperty]
+    private DateTime currentDate = DateTime.Today;
 
     private readonly User _loggedUser;
-
-    public ObservableCollection<GymSet> Exercises { get; set; } = new();
-
     private readonly MainWindowViewModel _main;
-    
+
+    // Replace individual properties with a collection of form VMs
+    public ObservableCollection<ExerciseFormViewModel> ExerciseForms { get; } = new();
+
     public GymCreateViewModel(MainWindowViewModel main, User loggedUser)
     {
         _main = main;
         _loggedUser = loggedUser;
+
+        // Start with one blank form
+        AddExercise();
     }
 
     [RelayCommand]
-    public void ConfirmExercise()
+    public void AddExercise()
     {
-        Exercises.Add(new GymSet
-        {
-            ExerciseName = ExerciseName,
-            Reps = Int32.Parse(Reps),
-            Sets = Int32.Parse(Sets),
-            Weight = Int32.Parse(Weight)
-        });
+        ExerciseForms.Add(new ExerciseFormViewModel());
     }
 
     [RelayCommand]
     public async Task SaveWorkoutAsync()
     {
+        var validExercises = ExerciseForms
+            .Where(e => e.IsValid)
+            .Select(e => e.ToGymSet())
+            .ToList();
+
+        if (!validExercises.Any())
+            return; // Optionally show an error to user
+
         var factory = new FitTrackContextFactory();
         using var db = factory.CreateDbContext(Array.Empty<string>());
-        
+
         var workout = new Workout
         {
-            Type = "gym",
+            Type = "Gym",
             Date = DateTime.Today,
             UserId = _loggedUser.Id,
-            Exercises = Exercises.ToList() // attach sets to workout
+            Exercises = validExercises
         };
 
         db.Workouts.Add(workout);
         await db.SaveChangesAsync();
-    }
-    
-    
-    
-    [RelayCommand]
-    public void AddExercise()
-    {
         
+        _main.ShowHomePage();
     }
 }
+
 

@@ -46,6 +46,11 @@ public partial class MainWindowViewModel : ObservableObject
         CurrentViewModel = new GymCreateViewModel(this, LoggedUser);
     }
 
+    public void ShowRun()
+    {
+        CurrentViewModel = new RunCreateViewModel(this, LoggedUser);
+    }
+
     [RelayCommand]
     private void Logout()
     {

@@ -6,5 +6,37 @@
              x:Class="App.Views.RunCreateView"
              xmlns:vm="clr-namespace:App.ViewModels"
              x:DataType="vm:RunCreateViewModel">
+
+<Grid RowDefinitions="*" ColumnDefinitions="2*,3*" Margin="20">
+    <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+        <TextBlock Text="Run" FontSize="24" Foreground="Orange" HorizontalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Date:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,5,0"/>
+            <TextBlock Text="{Binding CurrentDate, StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center" FontWeight="Bold" Foreground="Black"/>
+        </StackPanel>
+        <Button HorizontalAlignment="Center" Content="Save" Command="{Binding SaveRunCommand}"/>
+    </StackPanel>
     
+    <Border Grid.Column="1" BorderBrush="Red" BorderThickness="1" Padding="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Spacing="5">
+                <TextBlock Text="Duration:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding Duration}" Width="100" Watermark="hh:mm:ss" />
+                
+                <TextBlock Text="Distance in KMs" />
+                <TextBox Text="{Binding DistanceKm}" Width="100" />
+                
+                <TextBlock Text="Pace per km"/>
+                <TextBox Text="{Binding Pace}" Width="100" Watermark="mm:ss"/>
+                    
+            </StackPanel>
+            
+        </Grid>
+    </Border>
+    
+</Grid>
 </UserControl>
