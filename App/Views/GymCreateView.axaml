@@ -7,5 +7,68 @@
              xmlns:vm="clr-namespace:App.ViewModels"
              x:DataType="vm:GymCreateViewModel">
     
-        <TextBlock Text="Hello there"></TextBlock>
+<Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="2*,3*">
+        
+    <!-- Left Side: Title and Date -->
+    <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+        <TextBlock Text="Gym workout" FontSize="24" Foreground="Orange" HorizontalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Date:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,5,0"/>
+            <TextBlock Text="{Binding CurrentDate, StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center" FontWeight="Bold" Foreground="Black"/>
+        </StackPanel>
+        <Button HorizontalAlignment="Center" Content="Save Workout" Command="{Binding SaveWorkoutCommand}"/>
+    </StackPanel>
+
+    <!-- Right Top: Load Template Button -->
+    <Button Grid.Row="0" Grid.Column="1"
+            Content="Load template"
+            HorizontalAlignment="Right"
+            Margin="0,0,0,10"
+            />
+
+    <!-- Right Center: Workout Entry Grid -->
+    <Border Grid.Row="1" Grid.Column="1" BorderBrush="Red" BorderThickness="1" Padding="10">
+        <!-- Wrapping all elements inside a Grid to avoid 'Child set more than once' error -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- StackPanel for exercise entry fields -->
+            <StackPanel Grid.Row="0" Spacing="10">
+                <TextBlock Text="Exercise" Foreground="Orange"/>
+                <TextBox Text="{Binding ExerciseName}" Watermark="Name"/>
+
+                <TextBlock Text="Sets" Foreground="Orange"/>
+                <TextBox Text="{Binding Sets}" />
+
+                <TextBlock Text="Reps" Foreground="Orange"/>
+                <TextBox Text="{Binding Reps}" />
+
+                <TextBlock Text="Weight" Foreground="Orange"/>
+                <TextBox Text="{Binding Weight}" />
+            </StackPanel>
+
+            <!-- Save Button positioned at the bottom-right inside the Border -->
+            <Button Grid.Row="1" Grid.Column="1"
+                    Content="Confirm"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,10,10"
+                    Width="100"
+                    Height="40"
+                    Command="{Binding ConfirmExerciseCommand}" />
+        </Grid>
+    </Border>
+
+    <!-- Bottom Right: Add Exercise Button (➕) -->
+    <Button Grid.Row="2" Grid.Column="1"
+            Content="+"
+            Width="40" Height="40"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,10,10,10"
+            Command="{Binding AddExerciseCommand}" />
+</Grid>
 </UserControl>

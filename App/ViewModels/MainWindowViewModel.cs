@@ -12,6 +12,8 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty]
     private ObservableObject currentViewModel;
 
+    public User? LoggedUser { get; set; }
+
     [ObservableProperty]
     private bool isLoggedIn;
 
@@ -28,6 +30,7 @@ public partial class MainWindowViewModel : ObservableObject
 
     public void ShowSignUp()
     {
+        LoggedUser = null;
         IsLoggedIn = false;
         CurrentViewModel = new SignUpViewModel(this);
     }
@@ -40,7 +43,7 @@ public partial class MainWindowViewModel : ObservableObject
 
     public void ShowGym()
     {
-        CurrentViewModel = new GymCreateViewModel(this);
+        CurrentViewModel = new GymCreateViewModel(this, LoggedUser);
     }
 
     [RelayCommand]

@@ -51,6 +51,7 @@ public partial class LoginViewModel : ViewModelBase
         }
         else
         {
+            _main.LoggedUser = user;
             _main.ShowHomePage();
         }
     }

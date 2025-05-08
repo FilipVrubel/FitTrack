@@ -56,7 +56,7 @@ public partial class SignUpViewModel : ViewModelBase
         context.Users.Add(newUser);
         await context.SaveChangesAsync();
 
-        StatusMessage = "User created successfully!";
+        _main.LoggedUser = newUser;
         _main.ShowHomePage();
     }
 }

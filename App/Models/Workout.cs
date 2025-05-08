@@ -10,7 +10,7 @@ public class Workout
     public string Type { get; set; }
     public string? Notes { get; set; }
 
-    public List<GymSet>? GymSets { get; set; }
+    public List<GymSet>? Exercises { get; set; }
     public Run? Run { get; set; }
     public User? User { get; set; }
 }
