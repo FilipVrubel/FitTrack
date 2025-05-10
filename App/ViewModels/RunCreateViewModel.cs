@@ -28,7 +28,7 @@ public partial class RunCreateViewModel : ViewModelBase
     {
         DistanceKm = decimal.Parse(DistanceKm),
         Duration = TimeSpan.Parse(Duration),
-        Pace = TimeSpan.ParseExact("06:12", "mm\\:ss", CultureInfo.InvariantCulture)
+        Pace = TimeSpan.ParseExact(Pace, "mm\\:ss", CultureInfo.InvariantCulture)
     };
 
     [RelayCommand]
@@ -37,10 +37,10 @@ public partial class RunCreateViewModel : ViewModelBase
         var factory = new FitTrackContextFactory();
         using var db = factory.CreateDbContext(Array.Empty<string>());
 
-        var workout = new Workout
+        var workout = new Models.Workout
         {
             Type = "Run",
-            Date = DateTime.Today,
+            Date = DateTime.Now,
             UserId = _loggedUser.Id,
             Run = CreateRun()
         };

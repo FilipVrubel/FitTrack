@@ -8,7 +8,8 @@
              x:DataType="vm:MainWindowViewModel">
     
     <StackPanel Orientation="Horizontal" Background="#EEE" Spacing="20">
-        <Button Content="Activity"/>
+        <Button Content="Add workout" Command="{Binding ShowHomePageCommand}"/>
+        <Button Content="Activity" Command="{Binding ShowActivityCommand}"/>
         <Button Content="Progress" />
         <Button Content="Plan"  />
         <Button Content="Templates" />

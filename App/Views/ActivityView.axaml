@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             xmlns:local="clr-namespace:App.ViewModels"
+             xmlns:workout="clr-namespace:App.ViewModels.Workout"
+             xmlns:models="clr-namespace:App.Models"
+             mc:Ignorable="d"
+             x:Class="App.Views.ActivityView"
+             x:DataType="vm:ActivityViewModel">
+
+    <ScrollViewer Padding="20">
+        <StackPanel Spacing="12">
+
+            <ItemsControl ItemsSource="{Binding Workouts}">
+                <ItemsControl.DataTemplates>
+
+                    <!-- Gym Workout -->
+                    <DataTemplate x:DataType="workout:GymWorkoutViewModel">
+                        <Border BorderBrush="DarkRed" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Gym Workout" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"/>
+
+                                <ItemsControl ItemsSource="{Binding Exercises}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:GymSet">
+                                            <Border BorderBrush="Red" BorderThickness="1" CornerRadius="5" Padding="6" Margin="0,6,0,0">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding ExerciseName}" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding Weight, StringFormat='Weight: {0} kg'}"/>
+                                                    <TextBlock Text="{Binding Reps, StringFormat='Reps: {0}'}"/>
+                                                    <TextBlock Text="{Binding Sets, StringFormat='Sets: {0}'}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+
+                    <!-- Run Workout -->
+                    <DataTemplate x:DataType="workout:RunWorkoutViewModel">
+                        <Border BorderBrush="DarkRed" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Run" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"/>
+                                <TextBlock Text="{Binding DistanceKm, StringFormat='Distance: {0} km'}"/>
+                                <TextBlock Text="{Binding Duration, StringFormat='Duration: {0}'}"/>
+                                <TextBlock Text="{Binding Pace, StringFormat='Pace: {0}/km'}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+
+                </ItemsControl.DataTemplates>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

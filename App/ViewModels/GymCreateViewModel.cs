@@ -48,10 +48,10 @@ public partial class GymCreateViewModel : ViewModelBase
         var factory = new FitTrackContextFactory();
         using var db = factory.CreateDbContext(Array.Empty<string>());
 
-        var workout = new Workout
+        var workout = new Models.Workout
         {
             Type = "Gym",
-            Date = DateTime.Today,
+            Date = DateTime.Now,
             UserId = _loggedUser.Id,
             Exercises = validExercises
         };

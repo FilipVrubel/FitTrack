@@ -35,6 +35,7 @@ public partial class MainWindowViewModel : ObservableObject
         CurrentViewModel = new SignUpViewModel(this);
     }
 
+    [RelayCommand]
     public void ShowHomePage()
     {
         IsLoggedIn = true;
@@ -51,6 +52,12 @@ public partial class MainWindowViewModel : ObservableObject
         CurrentViewModel = new RunCreateViewModel(this, LoggedUser);
     }
 
+    [RelayCommand]
+    public void ShowActivity()
+    {
+        CurrentViewModel = new ActivityViewModel(LoggedUser); ;
+    }
+    
     [RelayCommand]
     private void Logout()
     {
