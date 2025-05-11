@@ -57,6 +57,12 @@ public partial class MainWindowViewModel : ObservableObject
     {
         CurrentViewModel = new ActivityViewModel(LoggedUser); ;
     }
+
+    [RelayCommand]
+    public void ShowProgress()
+    {
+        CurrentViewModel = new ProgressViewModel(LoggedUser!);
+    }
     
     [RelayCommand]
     private void Logout()

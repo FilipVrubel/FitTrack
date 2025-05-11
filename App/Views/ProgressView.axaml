@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;
+             assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="App.Views.ProgressView"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+             x:DataType="vm:ProgressViewModel">
+    
+    <Grid RowDefinitions="Auto, *"
+          ColumnDefinitions="200, *">
+
+        <!-- Top Filter Bar -->
+        <StackPanel Orientation="Horizontal"
+                    Grid.ColumnSpan="2"
+                    Spacing="10">
+            <TextBlock Text="Workout Type:" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding WorkoutTypes}"
+                      SelectedItem="{Binding SelectedWorkoutType}"
+                      Width="120" />
+
+            <TextBlock Text="Metric:" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding AvailableMetrics}"
+                      SelectedItem="{Binding SelectedMetric}"
+                      Width="120" />
+            
+            <TextBlock Text="Time Period:" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding TimePeriods}"
+                      SelectedItem="{Binding SelectedTimePeriod}"
+                      Width="120" />
+        </StackPanel>
+
+        <!-- Exercise List -->
+        <ListBox Grid.Row="1" Grid.Column="0"
+                 ItemsSource="{Binding Exercises}"
+                 SelectedItem="{Binding SelectedExercise}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch" />
+
+        <!-- Chart View -->
+        <avalonia1:CartesianChart Grid.Row="1" Grid.Column="1"
+                            Series="{Binding Series}"
+                            XAxes="{Binding XAxes}"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch" />
+    </Grid>
+
+</UserControl>

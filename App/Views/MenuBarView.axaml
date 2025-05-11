@@ -10,7 +10,7 @@
     <StackPanel Orientation="Horizontal" Background="#EEE" Spacing="20">
         <Button Content="Add workout" Command="{Binding ShowHomePageCommand}"/>
         <Button Content="Activity" Command="{Binding ShowActivityCommand}"/>
-        <Button Content="Progress" />
+        <Button Content="Progress" Command="{Binding ShowProgressCommand}"/>
         <Button Content="Plan"  />
         <Button Content="Templates" />
         <Button Content="Logout" Command="{Binding LogoutCommand}"/>
