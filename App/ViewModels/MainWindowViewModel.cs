@@ -14,11 +14,11 @@ public partial class MainWindowViewModel : ObservableObject
 
     public User? LoggedUser { get; set; }
 
-    [ObservableProperty]
-    private bool isLoggedIn;
+    [ObservableProperty] private bool isLoggedIn;
 
     public MainWindowViewModel()
     {
+        IsLoggedIn = false;
         ShowLogin();
     }
 
@@ -40,6 +40,7 @@ public partial class MainWindowViewModel : ObservableObject
     {
         IsLoggedIn = true;
         CurrentViewModel = new HomePageViewModel(this);
+
     }
 
     public void ShowGym()
@@ -65,9 +66,19 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
     [RelayCommand]
-    public void ShowTemplate()
+    private void ShowTemplateCreate()
     {
         CurrentViewModel = new TemplateCreateViewModel(LoggedUser!);
+    }
+
+    public void ShowTemplateSelect()
+    {
+        CurrentViewModel = new TemplateSelectViewModel(LoggedUser!, this);
+    }
+
+    public void LoadTemplateIntoGymCreate(Template selectedTemplate)
+    {
+        CurrentViewModel = new GymCreateViewModel(this, LoggedUser!, selectedTemplate);
     }
     
     [RelayCommand]

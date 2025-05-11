@@ -24,7 +24,6 @@ public class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        base.OnFrameworkInitializationCompleted();
         
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -33,6 +32,7 @@ public class App : Application
                 DataContext = new MainWindowViewModel() // MainWindowViewModel is where navigation logic occurs
             };
         }
+        base.OnFrameworkInitializationCompleted();
     }
 
     private void DisableAvaloniaDataAnnotationValidation()

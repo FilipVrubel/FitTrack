@@ -7,6 +7,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using App.ViewModels;
+
 namespace App.Views;
 
 public partial class ActivityView : UserControl

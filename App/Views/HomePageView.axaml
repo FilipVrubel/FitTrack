@@ -8,16 +8,63 @@
     x:Class="App.Views.HomePageView"
     xmlns:vm="clr-namespace:App.ViewModels">
     
-    <Grid RowDefinitions="*" ColumnDefinitions="*">
-        
-        <Grid Grid.Row="0" ColumnDefinitions="*,*" Margin="50">
-            <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="20">
-                <Button Content="Gym" Command="{Binding GoToGymCommand}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="20" Grid.Column="1">
-                <Button Content="Run" Command="{Binding GoToRunCommand}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-        </Grid>
+    <Grid RowDefinitions="*,*" ColumnDefinitions="*,*" Margin="40">
+    
+        <TextBlock Grid.ColumnSpan="2" Text="Add new workout"
+                   FontSize="45"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+        <!-- Gym Button -->
+        <Border Grid.Row="1" 
+            BorderBrush="Gray" 
+            BorderThickness="1" 
+            Margin="10" 
+            Padding="20" 
+            CornerRadius="10" 
+            Background="#FEF3E2">
+            <Button Content="Gym"
+                    Command="{Binding GoToGymCommand}"
+                    FontSize="40"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Padding="0"
+                    FontWeight="Bold"
+                    Background="#FA812F"
+                    Foreground="White"
+                    BorderBrush="#FA812F"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    CornerRadius="10">
+            </Button>
+        </Border>
+
+        <!-- Run Button -->
+        <Border Grid.Row="1" 
+                BorderBrush="Gray" 
+                BorderThickness="1" 
+                Margin="10"
+                Padding="20"
+                Grid.Column="1" 
+                CornerRadius="10" 
+                Background="#FEF3E2">
+            <Button Content="Run"
+                    Command="{Binding GoToRunCommand}"
+                    FontSize="40"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Padding="0"
+                    FontWeight="Bold"
+                    Background="#F3C623"
+                    Foreground="Black"
+                    BorderBrush="#F3C623"
+                    CornerRadius="10">
+            </Button>
+        </Border>
+
     </Grid>
+
 
 </UserControl>

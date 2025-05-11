@@ -21,7 +21,7 @@ public class ActivityViewModel : ViewModelBase
         InitializeAsync();
     }
 
-    public async Task InitializeAsync()
+    private async Task InitializeAsync()
     {
         var factory = new FitTrackContextFactory();
         await using var db = factory.CreateDbContext([]);

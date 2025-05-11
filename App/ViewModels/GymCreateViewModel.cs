@@ -15,17 +15,34 @@ public partial class GymCreateViewModel : ViewModelBase
 
     private readonly User _loggedUser;
     private readonly MainWindowViewModel _main;
-
-    // Replace individual properties with a collection of form VMs
+    
     public ObservableCollection<ExerciseFormViewModel> ExerciseForms { get; } = new();
 
-    public GymCreateViewModel(MainWindowViewModel main, User loggedUser)
+    public GymCreateViewModel(MainWindowViewModel main, User loggedUser, Template? template = null)
     {
         _main = main;
         _loggedUser = loggedUser;
-
-        // Start with one blank form
-        AddExercise();
+        
+        if (template != null)
+        {
+            foreach (var ex in template.Exercises)
+            {
+                ExerciseForms.Add(new ExerciseFormViewModel()
+                {
+                    ExerciseName = ex.Name
+                });
+            }
+        }
+        else
+        {
+            AddExercise();
+        }
+    }
+    
+    [RelayCommand]
+    private void LoadTemplate()
+    {
+        _main.ShowTemplateSelect();
     }
 
     [RelayCommand]
@@ -46,7 +63,7 @@ public partial class GymCreateViewModel : ViewModelBase
             return; // Optionally show an error to user
 
         var factory = new FitTrackContextFactory();
-        using var db = factory.CreateDbContext(Array.Empty<string>());
+        await using var db = factory.CreateDbContext([]);
 
         var workout = new Models.Workout
         {

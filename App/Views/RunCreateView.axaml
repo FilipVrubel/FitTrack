@@ -7,36 +7,49 @@
              xmlns:vm="clr-namespace:App.ViewModels"
              x:DataType="vm:RunCreateViewModel">
 
-<Grid RowDefinitions="*" ColumnDefinitions="2*,3*" Margin="20">
-    <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
-        <TextBlock Text="Run" FontSize="24" Foreground="Orange" HorizontalAlignment="Center"/>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="Date:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,5,0"/>
-            <TextBlock Text="{Binding CurrentDate, StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center" FontWeight="Bold" Foreground="Black"/>
+<Grid RowDefinitions="Auto" ColumnDefinitions="2*,3*" Margin="20"
+      VerticalAlignment="Center">
+
+    <!-- Run Workout Title, Date, and Save Button in Center -->
+    <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+        <TextBlock Text="Run" FontSize="32" FontWeight="Bold" Foreground="#FA812F" HorizontalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
+            <TextBlock Text="Date:" VerticalAlignment="Center" FontSize="18" Margin="0,0,5,0"/>
+            <TextBlock Text="{Binding CurrentDate, StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center" FontWeight="Bold" FontSize="18"/>
         </StackPanel>
-        <Button HorizontalAlignment="Center" Content="Save" Command="{Binding SaveRunCommand}"/>
+        <Button Content="Save Run"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="20"
+                Background="#FFB22C"
+                Foreground="White"
+                Padding="20,10"
+                Margin="10"
+                Command="{Binding SaveRunCommand}" />
     </StackPanel>
-    
-    <Border Grid.Column="1" BorderBrush="Red" BorderThickness="1" Padding="10">
+
+    <!-- Run Data Entry Form -->
+    <Border Grid.Row="0" Grid.Column="1" BorderBrush="#ddd" BorderThickness="1" Padding="10" CornerRadius="10" Margin="0, 15, 15, 0">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <StackPanel Spacing="5">
-                <TextBlock Text="Duration:" VerticalAlignment="Center" />
-                <TextBox Text="{Binding Duration}" Width="100" Watermark="hh:mm:ss" />
-                
-                <TextBlock Text="Distance in KMs" />
-                <TextBox Text="{Binding DistanceKm}" Width="100" />
-                
-                <TextBlock Text="Pace per km"/>
-                <TextBox Text="{Binding Pace}" Width="100" Watermark="mm:ss"/>
-                    
+            <StackPanel Spacing="15">
+                <!-- Duration -->
+                <TextBlock Text="Duration" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding Duration}" FontSize="20" Watermark="hh:mm:ss"/>
+
+                <!-- Distance -->
+                <TextBlock Text="Distance (in KMs)" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding DistanceKm}" FontSize="20"/>
+
+                <!-- Pace -->
+                <TextBlock Text="Pace per km" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding Pace}" FontSize="20" Watermark="mm:ss"/>
             </StackPanel>
-            
         </Grid>
     </Border>
-    
+
 </Grid>
 </UserControl>

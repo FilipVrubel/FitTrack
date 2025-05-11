@@ -40,7 +40,7 @@ public partial class LoginViewModel : ViewModelBase
         }
         
         var factory = new FitTrackContextFactory();
-        using var context = factory.CreateDbContext(Array.Empty<string>());
+        await using var context = factory.CreateDbContext(Array.Empty<string>());
 
         var user = await context.Users
             .FirstOrDefaultAsync(u => u.Email == Email);

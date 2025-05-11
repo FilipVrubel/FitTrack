@@ -7,23 +7,69 @@
              xmlns:vm="clr-namespace:App.ViewModels"
              x:DataType="vm:LoginViewModel">
     
-    <StackPanel Margin="20" Spacing="10">
-        <TextBlock Text="Login" FontSize="24" HorizontalAlignment="Center" />
-        <TextBox Watermark="Email"
-                 Width="250"
-                 HorizontalAlignment="Center"
-                 Text="{Binding Email}" />
-        <TextBox Watermark="Password" PasswordChar="•"
-                 Width="250"
-                 HorizontalAlignment="Center"
-                 Text="{Binding Password}" />
-        <Button Content="Login" 
-                HorizontalAlignment="Center"
-                Command="{Binding LoginCommand}" />
-        <TextBlock HorizontalAlignment="Center"
-                Text="{Binding StatusMessage}" Foreground="Red" />
-        <Button Content="Sign Up" 
-                HorizontalAlignment="Center" Command="{Binding ShowSignUpCommand}"/>
-    </StackPanel>
+      <Grid>
+        <Border Width="500" Padding="50" Background="White" CornerRadius="30"
+                HorizontalAlignment="Center" VerticalAlignment="Center" >
+
+            <StackPanel Spacing="24">
+                <TextBlock Text="Welcome to FitTrack"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="#FA812F"
+                           HorizontalAlignment="Center" />
+
+                <TextBox Watermark="Email"
+                         Width="350"
+                         Height="48"
+                         FontSize="16"
+                         HorizontalAlignment="Center"
+                         Text="{Binding Email}" />
+
+                <TextBox Watermark="Password"
+                         PasswordChar="•"
+                         Width="350"
+                         Height="48"
+                         FontSize="16"
+                         HorizontalAlignment="Center"
+                         Text="{Binding Password}" />
+
+                <Button Content="Log In"
+                        Width="250"
+                        Height="52"
+                        Background="#FA812F"
+                        Foreground="White"
+                        FontSize="18"
+                        Padding="0"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding LoginCommand}" />
+
+                <TextBlock HorizontalAlignment="Center"
+                           Text="{Binding StatusMessage}"
+                           Foreground="Red"
+                           FontSize="16" />
+                
+                <TextBlock HorizontalAlignment="Center"
+                           Text="Don't have account?"
+                           Foreground="Black"
+                           FontSize="16" />
+                
+                <Button Content="Sign Up"
+                        Width="250"
+                        Height="48"
+                        Background="#F3C623"
+                        Foreground="Black"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding ShowSignUpCommand}" />
+            </StackPanel>
+
+        </Border>
+    </Grid>
     
 </UserControl>

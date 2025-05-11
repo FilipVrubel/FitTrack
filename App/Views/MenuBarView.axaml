@@ -7,13 +7,92 @@
              x:Class="App.Views.MenuBarView"
              x:DataType="vm:MainWindowViewModel">
     
-    <StackPanel Orientation="Horizontal" Background="#EEE" Spacing="20">
-        <Button Content="Add workout" Command="{Binding ShowHomePageCommand}"/>
-        <Button Content="Activity" Command="{Binding ShowActivityCommand}"/>
-        <Button Content="Progress" Command="{Binding ShowProgressCommand}"/>
-        <Button Content="Plan"  />
-        <Button Content="Templates" Command="{Binding ShowTemplateCommand}"/>
-        <Button Content="Logout" Command="{Binding LogoutCommand}"/>
-    </StackPanel>
+         <Border Background="#FEF3E2">
+        <StackPanel VerticalAlignment="Top">
+
+            <TextBlock Text="FitTrack"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#FA812F"
+                       HorizontalAlignment="Center"
+                       Margin="0 15 0 30"/>
+
+            <Button Content="Add workout" 
+                    Command="{Binding ShowHomePageCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
     
+            <Button Content="Activity" 
+                    Command="{Binding ShowActivityCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Progress" 
+                    Command="{Binding ShowProgressCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Plan" 
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+
+            <Button Content="Templates" 
+                    Command="{Binding ShowTemplateCreateCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Logout" 
+                    Command="{Binding LogoutCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FA812F"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+        </StackPanel>
+    </Border>
 </UserControl>
