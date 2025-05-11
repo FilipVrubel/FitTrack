@@ -10,42 +10,88 @@
              xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
              x:DataType="vm:ProgressViewModel">
     
-    <Grid RowDefinitions="Auto, *"
-          ColumnDefinitions="200, *">
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="1.2*, 3*" Margin="20">
 
-        <!-- Top Filter Bar -->
+    <!-- Filters -->
+    <Border Grid.ColumnSpan="2"
+            Background="#FEF3E2"
+            Padding="15"
+            CornerRadius="10"
+            Margin="0,0,0,20"
+            BorderBrush="#FFB22C"
+            BorderThickness="1">
         <StackPanel Orientation="Horizontal"
-                    Grid.ColumnSpan="2"
-                    Spacing="10">
-            <TextBlock Text="Workout Type:" VerticalAlignment="Center" />
+                    Spacing="20"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <TextBlock Text="Workout Type:" FontSize="20" VerticalAlignment="Center"
+                       FontWeight="SemiBold"/>
             <ComboBox ItemsSource="{Binding WorkoutTypes}"
                       SelectedItem="{Binding SelectedWorkoutType}"
-                      Width="120" />
+                      Width="150"
+                      FontSize="18"
+                      Padding="5" 
+                      FontWeight="SemiBold"/>
 
-            <TextBlock Text="Metric:" VerticalAlignment="Center" />
+            <TextBlock Text="Metric:" FontSize="20" VerticalAlignment="Center"
+                       FontWeight="SemiBold"/>
             <ComboBox ItemsSource="{Binding AvailableMetrics}"
                       SelectedItem="{Binding SelectedMetric}"
-                      Width="120" />
-            
-            <TextBlock Text="Time Period:" VerticalAlignment="Center" />
+                      Width="150"
+                      FontSize="18"
+                      Padding="5"
+                      FontWeight="SemiBold"/>
+
+            <TextBlock Text="Time Period:" FontSize="20" VerticalAlignment="Center"
+                       FontWeight="SemiBold"/>
             <ComboBox ItemsSource="{Binding TimePeriods}"
                       SelectedItem="{Binding SelectedTimePeriod}"
-                      Width="120" />
+                      Width="150"
+                      FontSize="18"
+                      Padding="5" 
+                      FontWeight="SemiBold"/>
         </StackPanel>
+    </Border>
 
-        <!-- Exercise List -->
-        <ListBox Grid.Row="1" Grid.Column="0"
-                 ItemsSource="{Binding Exercises}"
-                 SelectedItem="{Binding SelectedExercise}"
-                 HorizontalAlignment="Stretch"
-                 VerticalAlignment="Stretch" />
+    <!-- Exercise Selector -->
+    <Border Grid.Row="1" Grid.Column="0"
+            Margin="0,0,20,0"
+            Background="#FFF8E1"
+            CornerRadius="10"
+            Padding="10"
+            BorderBrush="#FFB22C"
+            BorderThickness="1">
+        <StackPanel>
+            <TextBlock Text="Exercises"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#FA812F"
+                       Margin="0,0,0,10"
+                       HorizontalAlignment="Center"/>
 
-        <!-- Chart View -->
-        <avalonia1:CartesianChart Grid.Row="1" Grid.Column="1"
-                            Series="{Binding Series}"
-                            XAxes="{Binding XAxes}"
-                            VerticalAlignment="Stretch"
-                            HorizontalAlignment="Stretch" />
-    </Grid>
+            <ListBox ItemsSource="{Binding Exercises}"
+                     SelectedItem="{Binding SelectedExercise}"
+                     FontSize="18"
+                     FontWeight="SemiBold"
+                     BorderThickness="0"
+                     Background="Transparent"/>
+        </StackPanel>
+    </Border>
+
+    <!-- Chart -->
+    <Border Grid.Row="1" Grid.Column="1"
+            Background="White"
+            CornerRadius="10"
+            Padding="10"
+            BorderBrush="#ddd"
+            BorderThickness="1">
+        <avalonia1:CartesianChart Series="{Binding Series}"
+                                  XAxes="{Binding XAxes}"
+                                  VerticalAlignment="Stretch"
+                                  HorizontalAlignment="Stretch"/>
+    </Border>
+
+</Grid>
+
 
 </UserControl>

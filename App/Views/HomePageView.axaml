@@ -15,7 +15,6 @@
                    FontWeight="Bold"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"/>
-        <!-- Gym Button -->
         <Border Grid.Row="1" 
             BorderBrush="Gray" 
             BorderThickness="1" 
@@ -38,8 +37,7 @@
                     CornerRadius="10">
             </Button>
         </Border>
-
-        <!-- Run Button -->
+        
         <Border Grid.Row="1" 
                 BorderBrush="Gray" 
                 BorderThickness="1" 
