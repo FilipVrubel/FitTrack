@@ -24,7 +24,7 @@
             <TextBlock HorizontalAlignment="Center"
                        Text="{Binding StatusMessage}" Foreground="Green"/>
             <Button Content="Back to log in"
-                    HorizontalAlignment="Center"/>
+                    HorizontalAlignment="Center" Command="{Binding ShowLoginCommand}"/>
         </StackPanel>
 
 </UserControl>

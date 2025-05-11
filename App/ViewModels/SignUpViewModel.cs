@@ -11,7 +11,6 @@ namespace App.ViewModels;
 
 public partial class SignUpViewModel : ViewModelBase
 {
-    [ObservableProperty] private string username;
     [ObservableProperty] private string email;
     [ObservableProperty] private string password;
     [ObservableProperty] private string statusMessage;
@@ -27,6 +26,12 @@ public partial class SignUpViewModel : ViewModelBase
     [RelayCommand]
     private async Task SignUpAsync()
     {
+        if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
+        {
+            StatusMessage = "Please fill all fields";
+            return;
+        }
+        
         var factory = new FitTrackContextFactory();
         using var context = factory.CreateDbContext(Array.Empty<string>());
 
@@ -58,5 +63,11 @@ public partial class SignUpViewModel : ViewModelBase
 
         _main.LoggedUser = newUser;
         _main.ShowHomePage();
+    }
+
+    [RelayCommand]
+    private void ShowLogin()
+    {
+        _main.ShowLogin();
     }
 }

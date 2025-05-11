@@ -9,4 +9,5 @@ public class User
     public byte[] PasswordSalt { get; set; }
     
     public List<Workout> Workouts { get; set; } = new();
+    public List<Template> Templates { get; set; } = new();
 }

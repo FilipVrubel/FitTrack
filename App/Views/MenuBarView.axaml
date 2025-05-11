@@ -12,7 +12,7 @@
         <Button Content="Activity" Command="{Binding ShowActivityCommand}"/>
         <Button Content="Progress" Command="{Binding ShowProgressCommand}"/>
         <Button Content="Plan"  />
-        <Button Content="Templates" />
+        <Button Content="Templates" Command="{Binding ShowTemplateCommand}"/>
         <Button Content="Logout" Command="{Binding LogoutCommand}"/>
     </StackPanel>
     

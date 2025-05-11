@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             x:DataType="vm:TemplateCreateViewModel"
+             x:Class="App.Views.TemplateCreateView"
+             mc:Ignorable="d">
+    
+    <StackPanel Spacing="12">
+        <TextBlock Text="Template Name" FontWeight="Bold"/>
+        <TextBox Text="{Binding TemplateName}" />
+
+        <TextBlock Text="Exercises" FontWeight="Bold" Margin="0,12,0,0"/>
+        <ItemsControl ItemsSource="{Binding Exercises}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBox Text="{Binding ExerciseName}" Margin="0,4,0,0"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+        <TextBlock Text="{Binding ValidationMessage}" Foreground="Red" />
+
+        <Button Content="Add Exercise" Command="{Binding AddExerciseCommand}" Margin="0,12,0,0"/>
+        <Button Content="Save Template" Command="{Binding SaveTemplateCommand}" />
+    </StackPanel>
+</UserControl>
+

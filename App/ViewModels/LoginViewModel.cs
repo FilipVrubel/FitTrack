@@ -32,7 +32,13 @@ public partial class LoginViewModel : ViewModelBase
     
     [RelayCommand]
     private async Task LoginAsync()
-    { 
+    {
+        if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
+        {
+            StatusMessage = "Please fill all fields";
+            return;
+        }
+        
         var factory = new FitTrackContextFactory();
         using var context = factory.CreateDbContext(Array.Empty<string>());
 
@@ -54,5 +60,11 @@ public partial class LoginViewModel : ViewModelBase
             _main.LoggedUser = user;
             _main.ShowHomePage();
         }
+    }
+
+    [RelayCommand]
+    private void ShowSignUp()
+    {
+        _main.ShowSignUp();
     }
 }

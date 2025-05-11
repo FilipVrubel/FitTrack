@@ -63,6 +63,12 @@ public partial class MainWindowViewModel : ObservableObject
     {
         CurrentViewModel = new ProgressViewModel(LoggedUser!);
     }
+
+    [RelayCommand]
+    public void ShowTemplate()
+    {
+        CurrentViewModel = new TemplateCreateViewModel(LoggedUser!);
+    }
     
     [RelayCommand]
     private void Logout()

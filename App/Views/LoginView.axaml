@@ -23,7 +23,7 @@
         <TextBlock HorizontalAlignment="Center"
                 Text="{Binding StatusMessage}" Foreground="Red" />
         <Button Content="Sign Up" 
-                HorizontalAlignment="Center"/>
+                HorizontalAlignment="Center" Command="{Binding ShowSignUpCommand}"/>
     </StackPanel>
     
 </UserControl>
