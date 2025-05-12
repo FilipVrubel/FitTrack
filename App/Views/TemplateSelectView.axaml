@@ -8,20 +8,72 @@
              x:DataType="vm:TemplateSelectViewModel">
     
 
-    <StackPanel Spacing="10">
-        <TextBlock Text="Select a Template" FontWeight="Bold" FontSize="20"/>
+    <Border BorderBrush="#ddd"
+        BorderThickness="1"
+        CornerRadius="12"
+        Padding="30"
+        Margin="60,15"
+        Width="500"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
 
-        <ListBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1" Padding="8" Margin="4">
-                        <TextBlock Text="{Binding Name}" />
-                    </Border>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+    <Grid RowDefinitions="Auto, *, Auto"
+          ColumnDefinitions="*"
+          HorizontalAlignment="Center">
 
-        <Button Content="Confirm" Command="{Binding ConfirmCommand}" IsEnabled="{Binding SelectedTemplate}" />
-    </StackPanel>
+        <!-- Header -->
+        <TextBlock Text="Select a Template"
+                   Grid.Row="0"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="#FA812F"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <!-- Scrollable List -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+            <ListBox ItemsSource="{Binding Templates}"
+                     SelectedItem="{Binding SelectedTemplate}"
+                     BorderBrush="#ccc"
+                     BorderThickness="1"
+                     Width="300"
+                     HorizontalAlignment="Center">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#FFB22C"
+                                BorderThickness="2"
+                                CornerRadius="8"
+                                Margin="4"
+                                Padding="10"
+                                Background="White">
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="Black"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+        
+        <Button Grid.Row="2"
+                Content="Confirm"
+                Command="{Binding ConfirmCommand}"
+                IsEnabled="{Binding SelectedTemplate}"
+                Background="#FA812F"
+                Foreground="White"
+                Padding="15,10"
+                FontSize="20"
+                FontWeight="SemiBold"
+                Width="200"
+                HorizontalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Margin="0,30,0,0"/>
+    </Grid>
+</Border>
+
 
 </UserControl>
