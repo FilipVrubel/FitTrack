@@ -20,8 +20,7 @@
     <Grid RowDefinitions="Auto, *, Auto"
           ColumnDefinitions="*"
           HorizontalAlignment="Center">
-
-        <!-- Header -->
+        
         <TextBlock Text="Select a Template"
                    Grid.Row="0"
                    FontSize="32"
@@ -29,8 +28,7 @@
                    Foreground="#FA812F"
                    HorizontalAlignment="Center"
                    Margin="0,0,0,20"/>
-
-        <!-- Scrollable List -->
+        
         <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto">
             <ListBox ItemsSource="{Binding Templates}"

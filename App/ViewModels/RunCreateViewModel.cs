@@ -35,7 +35,7 @@ public partial class RunCreateViewModel : ViewModelBase
     public async Task SaveRunAsync()
     {
         var factory = new FitTrackContextFactory();
-        using var db = factory.CreateDbContext(Array.Empty<string>());
+        await using var db = factory.CreateDbContext([]);
 
         var workout = new Models.Workout
         {

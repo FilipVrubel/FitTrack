@@ -8,6 +8,7 @@ using LiveChartsCore.SkiaSharpView.Avalonia;
 using App.Models;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using App.ExtensionMethods;
+using Microsoft.EntityFrameworkCore;
 
 namespace App.ViewModels;
 
@@ -81,6 +82,8 @@ public partial class ProgressViewModel : ViewModelBase
         else
         {
             Exercises = context.GymSets
+                .Include(g => g.Workout)
+                .Where(g => g.Workout != null && g.Workout.UserId == _loggedUser.Id)
                 .Select(g => g.ExerciseName)
                 .Distinct()
                 .OrderBy(name => name)
@@ -132,7 +135,7 @@ public partial class ProgressViewModel : ViewModelBase
                 .ApplyTimePeriodFilter(SelectedTimePeriod)
                 .Join(context.GymSets, 
                     w=> w.Id, 
-                    g => g.Id,
+                    g => g.WorkoutId,
                     (w, g) => new
                     {
                         w.Date,
@@ -174,4 +177,5 @@ public partial class ProgressViewModel : ViewModelBase
         OnPropertyChanged(nameof(Series));
         OnPropertyChanged(nameof(XAxes));
     }
+    
 }

@@ -16,8 +16,7 @@
         HorizontalAlignment="Center">
 
     <Grid RowDefinitions="Auto,*,Auto">
-
-        <!-- Header and Template Name -->
+        
         <StackPanel Grid.Row="0" Spacing="20" HorizontalAlignment="Center">
 
             <TextBlock Text="Create Template"
@@ -29,7 +28,9 @@
             <TextBlock Text="Template Name"
                        FontSize="22"
                        FontWeight="Bold"
-                       Foreground="#FA812F"/>
+                       Foreground="#FFB22C"
+                       HorizontalAlignment="Center"/>
+                
             <TextBox Text="{Binding TemplateName}"
                      FontSize="20"
                      Padding="8"
@@ -39,12 +40,12 @@
             <TextBlock Text="Exercises"
                        FontSize="22"
                        FontWeight="Bold"
-                       Foreground="#FA812F"
+                       Foreground="#FFB22C"
+                       HorizontalAlignment="Center"
                        Margin="0,12,0,0"/>
 
         </StackPanel>
-
-        <!-- Scrollable Exercise List -->
+        
         <ScrollViewer Grid.Row="1"
                       MaxHeight="300"
                       VerticalScrollBarVisibility="Auto"
@@ -62,8 +63,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-
-        <!-- Validation + Buttons -->
+        
         <StackPanel Grid.Row="2"
                     Orientation="Vertical"
                     HorizontalAlignment="Center"

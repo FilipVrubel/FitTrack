@@ -56,7 +56,8 @@
                     VerticalContentAlignment="Center"
                     FontWeight="SemiBold"/>
     
-            <Button Content="Plan" 
+            <Button Content="Plan"
+                    Command="{Binding ShowPlanningCommand}"
                     HorizontalAlignment="Stretch"
                     Padding="0"
                     Margin="0"

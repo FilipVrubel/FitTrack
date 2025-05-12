@@ -21,16 +21,18 @@
                 <TextBox Watermark="Email"
                          Width="350"
                          Height="48"
-                         FontSize="16"
+                         FontSize="20"
                          HorizontalAlignment="Center"
+                         VerticalContentAlignment="Center"
                          Text="{Binding Email}" />
 
                 <TextBox Watermark="Password"
                          PasswordChar="•"
                          Width="350"
                          Height="48"
-                         FontSize="16"
+                         FontSize="20"
                          HorizontalAlignment="Center"
+                         VerticalContentAlignment="Center"
                          Text="{Binding Password}" />
 
                 <Button Content="Log In"
