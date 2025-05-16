@@ -22,6 +22,7 @@ namespace App.Models
         public DbSet<Template> Templates { get; set; }
         public DbSet<TemplateExercise> TemplateExercises { get; set; }
         public DbSet<PlannedWorkout> PlannedWorkouts { get; set; }
+        public DbSet<CompletedWorkout> CompletedWorkouts { get; set; }
         
     }
 }

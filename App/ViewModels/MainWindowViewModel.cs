@@ -76,7 +76,7 @@ public partial class MainWindowViewModel : ObservableObject
     private async Task ShowPlanningAsync()
     {
         var templates = await LoadPlanningViewAsync();
-        var planningVm = new PlanningViewModel(templates);
+        var planningVm = new PlanningViewModel(templates, LoggedUser!);
 
         var weekStart = GetStartOfWeek(DateTime.Today);
         await planningVm.LoadPlanAsync(weekStart);
@@ -110,6 +110,14 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
 
+    [RelayCommand]
+    private async Task ShowHabitTracker()
+    {
+        var vm = new HabitTrackerViewModel(LoggedUser!);
+        await vm.LoadDays();
+        CurrentViewModel = vm;
+    }
+    
     [RelayCommand]
     private void ShowTemplateCreate()
     {

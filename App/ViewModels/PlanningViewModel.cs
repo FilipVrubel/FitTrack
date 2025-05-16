@@ -25,10 +25,13 @@ public partial class PlanningViewModel : ViewModelBase
 
     public ObservableCollection<IWorkoutOption> AvailableOptions { get; }
 
-    public PlanningViewModel(List<TemplateViewModel> templates)
+    private User _user;
+    public PlanningViewModel(List<TemplateViewModel> templates, User user)
     {
         db = new FitTrackContextFactory().CreateDbContext([]);
-
+         
+        _user = user;
+        
         AvailableOptions = new ObservableCollection<IWorkoutOption>(
             templates.Cast<IWorkoutOption>()
                 .Append(new RunOption())
@@ -43,7 +46,7 @@ public partial class PlanningViewModel : ViewModelBase
     public async Task LoadPlanAsync(DateTime weekStart)
     {
         var plannedWorkouts = await db.PlannedWorkouts
-            .Where(p => p.WeekStartDate == weekStart)
+            .Where(p => p.UserId == _user.Id && p.WeekStartDate == weekStart)
             .ToListAsync();
 
         foreach (var day in Days)
@@ -73,14 +76,14 @@ public partial class PlanningViewModel : ViewModelBase
 
         var planned = Days.Select(d => new PlannedWorkout
         {
+            UserId = _user.Id,
             DayOfWeek = Enum.Parse<DayOfWeek>(d.DayOfWeek),
             WeekStartDate = weekStart,
             Type = d.SelectedOption switch
             {
                 TemplateViewModel => WorkoutType.Template,
                 RunOption => WorkoutType.Run,
-                RestOption => WorkoutType.Rest,
-                _ => throw new InvalidOperationException("Unknown workout option")
+                _ => WorkoutType.Rest
             },
             TemplateId = d.SelectedOption is TemplateViewModel t ? t.Id : null
         });

@@ -14,6 +14,6 @@ public class BooleanToWidthConverter : IValueConverter
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return value;  // No need to implement ConvertBack for this case
+        return value; 
     }
 }

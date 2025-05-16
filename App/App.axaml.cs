@@ -8,6 +8,7 @@ using App.Models;
 using Avalonia.Markup.Xaml;
 using App.ViewModels;
 using App.Views;
+using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -29,6 +30,7 @@ public class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
+                WindowState = WindowState.FullScreen,
                 DataContext = new MainWindowViewModel() // MainWindowViewModel is where navigation logic occurs
             };
         }

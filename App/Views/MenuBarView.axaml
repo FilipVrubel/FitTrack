@@ -68,7 +68,20 @@
                     HorizontalContentAlignment="Center"
                     VerticalContentAlignment="Center"
                     FontWeight="SemiBold"/>
-
+            
+            <Button Content="Habit Tracking" 
+                    Command="{Binding ShowHabitTrackerCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+            
             <Button Content="Templates" 
                     Command="{Binding ShowTemplateCreateCommand}"
                     HorizontalAlignment="Stretch"
