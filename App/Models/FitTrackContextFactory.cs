@@ -12,7 +12,7 @@ public class FitTrackContextFactory : IDesignTimeDbContextFactory<FitTrackContex
         var optionsBuilder = new DbContextOptionsBuilder<FitTrackContext>();
 
         var dbFolder = Path.Combine(AppContext.BaseDirectory, "Data");
-        Directory.CreateDirectory(dbFolder); // This ensures the folder exists
+        Directory.CreateDirectory(dbFolder);
 
         var dbPath = Path.Combine(dbFolder, "fittrack.db");
         optionsBuilder.UseSqlite($"Data Source={dbPath}");

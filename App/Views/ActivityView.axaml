@@ -11,8 +11,7 @@
              x:DataType="vm:ActivityViewModel">
 
 <Grid ColumnDefinitions="1*, 2*" Margin="20">
-
-    <!-- Left Column: Activity Text and Filters -->
+    
     <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Top">
         <TextBlock Text="Activity"
                    HorizontalAlignment="Center"
@@ -20,8 +19,7 @@
                    FontWeight="Bold"
                    Foreground="#333"
                    Margin="0,20,0,40" />
-
-        <!-- Filter Section -->
+        
         <StackPanel Orientation="Vertical" Spacing="20" HorizontalAlignment="Center"
                     VerticalAlignment="Center">
             <ComboBox Width="250"
@@ -61,15 +59,13 @@
                     Margin="0,20,0,20" />
         </StackPanel>
     </StackPanel>
-
-    <!-- Right Column: Workouts List -->
+    
     <ScrollViewer Grid.Column="1" Padding="20">
         <StackPanel Spacing="20">
 
             <ItemsControl ItemsSource="{Binding Workouts}">
                 <ItemsControl.DataTemplates>
-
-                    <!-- Gym Workout Card -->
+                    
                     <DataTemplate x:DataType="workout:GymWorkoutViewModel">
                         <Border BorderBrush="#FA812F" Background="#FEF3E2"
                                 BorderThickness="2" CornerRadius="12"
@@ -109,7 +105,6 @@
                         </Border>
                     </DataTemplate>
 
-                    <!-- Run Workout Card -->
                     <DataTemplate x:DataType="workout:RunWorkoutViewModel">
                         <Border BorderBrush="LightBlue" Background="Azure"
                                 BorderThickness="2" CornerRadius="12"

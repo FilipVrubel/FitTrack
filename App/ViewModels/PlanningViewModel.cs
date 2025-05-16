@@ -13,8 +13,6 @@ namespace App.ViewModels;
 
 public partial class PlanningViewModel : ViewModelBase
 {
-    private readonly FitTrackContext db;
-
     public ObservableCollection<DayPlanViewModel> Days { get; } = new()
     {
         new("Monday"), new("Tuesday"),
@@ -28,7 +26,6 @@ public partial class PlanningViewModel : ViewModelBase
     private User _user;
     public PlanningViewModel(List<TemplateViewModel> templates, User user)
     {
-        db = new FitTrackContextFactory().CreateDbContext([]);
          
         _user = user;
         
@@ -45,6 +42,9 @@ public partial class PlanningViewModel : ViewModelBase
 
     public async Task LoadPlanAsync(DateTime weekStart)
     {
+        var factory = new FitTrackContextFactory();
+        await using var db = factory.CreateDbContext([]);
+        
         var plannedWorkouts = await db.PlannedWorkouts
             .Where(p => p.UserId == _user.Id && p.WeekStartDate == weekStart)
             .ToListAsync();
@@ -72,6 +72,9 @@ public partial class PlanningViewModel : ViewModelBase
     [RelayCommand]
     private async Task SavePlanAsync()
     {
+        var factory = new FitTrackContextFactory();
+        await using var db = factory.CreateDbContext([]);
+        
         var weekStart = GetStartOfWeek(DateTime.Today);
 
         var planned = Days.Select(d => new PlannedWorkout

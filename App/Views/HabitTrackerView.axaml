@@ -6,7 +6,7 @@
 
     <StackPanel Spacing="24" Margin="30">
         
-        <!-- Month Switcher -->
+
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="40">
             <Button Content="←" Command="{Binding PrevMonthCommand}" Width="50" Height="40" FontSize="18"/>
             <TextBlock Text="{Binding CurrentMonth, StringFormat={}{0:MMMM yyyy}}" 
@@ -20,8 +20,7 @@
                    FontWeight="Bold" 
                    Foreground="#FA812F" 
                    HorizontalAlignment="Center" />
-
-        <!-- Mark as Done -->
+        
         <Button Content="Mark as Done"
                 Command="{Binding MarkAsDoneCommand}"
                 HorizontalAlignment="Center"

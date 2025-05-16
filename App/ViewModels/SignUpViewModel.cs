@@ -34,8 +34,7 @@ public partial class SignUpViewModel : ViewModelBase
         
         var factory = new FitTrackContextFactory();
         await using var context = factory.CreateDbContext([]);
-
-        // Check if user already exists
+        
         var existingUser = await context.Users
             .FirstOrDefaultAsync(u => u.Email == Email);
 

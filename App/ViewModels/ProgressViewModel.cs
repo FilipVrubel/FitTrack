@@ -104,6 +104,7 @@ public partial class ProgressViewModel : ViewModelBase
 
     private void UpdateChart()
     {
+        
         if (string.IsNullOrWhiteSpace(SelectedExercise) || string.IsNullOrWhiteSpace(SelectedMetric))
             return;
         

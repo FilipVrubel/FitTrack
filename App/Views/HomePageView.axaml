@@ -15,7 +15,7 @@
                    FontWeight="Bold"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"/>
-        <Border Grid.Row="1" 
+        <Border Grid.Column="0" Grid.Row="1" 
             BorderBrush="Gray" 
             BorderThickness="1" 
             Margin="10" 

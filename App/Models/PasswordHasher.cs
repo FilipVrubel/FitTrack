@@ -9,7 +9,7 @@ public static class PasswordHasher
     {
         using var hmac = new Rfc2898DeriveBytes(password, 16, 100_000, HashAlgorithmName.SHA256);
         salt = hmac.Salt;
-        hash = hmac.GetBytes(32); // 256-bit hash
+        hash = hmac.GetBytes(32);
     }
 
     public static bool VerifyPassword(string password, byte[] storedHash, byte[] storedSalt)

@@ -60,7 +60,7 @@ public partial class GymCreateViewModel : ViewModelBase
             .ToList();
 
         if (!validExercises.Any())
-            return; // Optionally show an error to user
+            return;
 
         var factory = new FitTrackContextFactory();
         await using var db = factory.CreateDbContext([]);

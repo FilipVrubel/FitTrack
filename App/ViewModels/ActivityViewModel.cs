@@ -27,23 +27,21 @@ public partial class ActivityViewModel : ViewModelBase
     public ActivityViewModel(User loggedUser)
     {
         _loggedUser = loggedUser;
-        SelectedWorkoutType = "All";  // Default value
-        SelectedTimePeriod = "All Time";  // Default value
-        InitializeAsync();
+        SelectedWorkoutType = "All";
+        SelectedTimePeriod = "All Time";
     }
 
-    private async Task InitializeAsync()
+    public async Task InitializeAsync()
     {
         await LoadFilteredWorkouts();
     }
 
     [RelayCommand]
-    public async Task LoadFilteredWorkouts()
-    {
+    private async Task LoadFilteredWorkouts()
+    { 
         var factory = new FitTrackContextFactory();
         await using var db = factory.CreateDbContext([]);
-
-        // Start with base query for gym and run workouts
+        
         var gymWorkoutsQuery = db.Workouts
             .Where(w => w.UserId == _loggedUser.Id && w.Type.ToLower() == "gym" && w.Exercises != null)
             .Include(w => w.Exercises)
@@ -65,8 +63,7 @@ public partial class ActivityViewModel : ViewModelBase
                 Duration = w.Run.Duration,
                 Pace = w.Run.Pace,
             });
-
-        // Filter by time period
+        
         var startDate = GetStartDateForTimePeriod(SelectedTimePeriod);
 
         if (startDate.HasValue)
@@ -74,8 +71,7 @@ public partial class ActivityViewModel : ViewModelBase
             gymWorkoutsQuery = gymWorkoutsQuery.Where(w => w.Date >= startDate.Value);
             runWorkoutsQuery = runWorkoutsQuery.Where(w => w.Date >= startDate.Value);
         }
-
-        // Combine gym and run workouts
+        
         var gymWorkouts = await gymWorkoutsQuery.ToListAsync();
         var runWorkouts = await runWorkoutsQuery.ToListAsync();
 

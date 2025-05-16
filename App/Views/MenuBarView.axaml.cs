@@ -11,4 +11,9 @@ public partial class MenuBarView : UserControl
     {
         InitializeComponent();
     }
+    
+    private void InitializeComponent()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
 }

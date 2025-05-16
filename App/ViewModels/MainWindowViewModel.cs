@@ -60,9 +60,11 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
     [RelayCommand]
-    public void ShowActivity()
+    public async Task ShowActivity()
     {
-        CurrentViewModel = new ActivityViewModel(LoggedUser); ;
+        var vm = new ActivityViewModel(LoggedUser);
+        await vm.InitializeAsync();
+        CurrentViewModel = vm;
     }
 
     [RelayCommand]

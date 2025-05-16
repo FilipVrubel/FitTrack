@@ -11,7 +11,6 @@ namespace App.ViewModels;
 
 public partial class HabitTrackerViewModel : ViewModelBase
 {
-    private readonly FitTrackContext db;
     private readonly User _user;
 
     [ObservableProperty]
@@ -26,15 +25,14 @@ public partial class HabitTrackerViewModel : ViewModelBase
     public HabitTrackerViewModel(User user)
     {
         _user = user;
-        db = new FitTrackContextFactory().CreateDbContext([]);
-        LoadDays();
+        
     }
 
     [RelayCommand]
-    private void PrevMonth()
+    private async Task PrevMonth()
     {
         CurrentMonth = CurrentMonth.AddMonths(-1);
-        LoadDays();
+        await LoadDays();
     }
 
     [RelayCommand]
@@ -49,6 +47,9 @@ public partial class HabitTrackerViewModel : ViewModelBase
     [RelayCommand]
     private async Task MarkAsDoneAsync()
     {
+        var factory = new FitTrackContextFactory();
+        await using var db = factory.CreateDbContext([]);
+        
         var today = DateTime.Today;
         var todayDay = Days.FirstOrDefault(d => d.Date.Date == today);
         if (todayDay is null || todayDay.IsDone)
@@ -64,6 +65,9 @@ public partial class HabitTrackerViewModel : ViewModelBase
 
     public async Task LoadDays()
     {
+        var factory = new FitTrackContextFactory();
+        await using var db = factory.CreateDbContext([]);
+        
         Days.Clear();
 
         var today = DateTime.Today;

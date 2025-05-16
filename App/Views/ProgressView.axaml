@@ -11,8 +11,7 @@
              x:DataType="vm:ProgressViewModel">
     
     <Grid RowDefinitions="Auto, *" ColumnDefinitions="1.2*, 3*" Margin="20">
-
-    <!-- Filters -->
+        
     <Border Grid.ColumnSpan="2"
             Background="#FEF3E2"
             Padding="15"
@@ -52,8 +51,7 @@
                       FontWeight="SemiBold"/>
         </StackPanel>
     </Border>
-
-    <!-- Exercise Selector -->
+        
     <Border Grid.Row="1" Grid.Column="0"
             Margin="0,0,20,0"
             Background="#FFF8E1"
@@ -77,8 +75,7 @@
                      Background="Transparent"/>
         </StackPanel>
     </Border>
-
-    <!-- Chart -->
+        
     <Border Grid.Row="1" Grid.Column="1"
             Background="White"
             CornerRadius="10"
