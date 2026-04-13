@@ -3,6 +3,7 @@
 ### Application for logging gym workouts and running made during Introduction to Development in C#/.NET course
 
 ### Stack:
+- MVVM architecture
 - C#
 - Avalonia
 - SQLite
