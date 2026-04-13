@@ -1,6 +1,11 @@
 # FitTrack
 
-### Application for logging gym workouts and running
+### Application for logging gym workouts and running made during Introduction to Development in C#/.NET course
+
+### Stack:
+- C#
+- Avalonia
+- SQLite
 
 ### User can
 - Log new workout
