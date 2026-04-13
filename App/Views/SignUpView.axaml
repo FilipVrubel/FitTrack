@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:App.ViewModels"
+             x:DataType="vm:SignUpViewModel"
+             x:Class="App.Views.SignUpView">
+    
+       <Grid>
+        <Border Width="500" Padding="50" Background="White" CornerRadius="20"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <StackPanel Spacing="24">
+                <TextBlock Text="Create Your Account"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="#FA812F"
+                           HorizontalAlignment="Center" />
+
+                <TextBox Watermark="Email"
+                         Width="350"
+                         Height="48"
+                         FontSize="20"
+                         HorizontalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding Email}" />
+
+                <TextBox Watermark="Password"
+                         PasswordChar="•"
+                         Width="350"
+                         Height="48"
+                         FontSize="20"
+                         HorizontalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding Password}" />
+
+                <Button Content="Sign Up"
+                        Width="250"
+                        Height="52"
+                        Background="#FA812F"
+                        Foreground="White"
+                        FontSize="18"
+                        Padding="0"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding SignUpCommand}" />
+
+                <TextBlock HorizontalAlignment="Center"
+                           Text="{Binding StatusMessage}"
+                           Foreground="Red"
+                           FontSize="14" />
+
+                <Button Content="Back to Log In"
+                        Width="250"
+                        Height="48"
+                        Background="#F3C623"
+                        Foreground="Black"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding ShowLoginCommand}" />
+            </StackPanel>
+
+        </Border>
+    </Grid>
+
+</UserControl>

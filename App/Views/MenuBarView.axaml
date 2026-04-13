@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             mc:Ignorable="d"
+             x:Class="App.Views.MenuBarView"
+             x:DataType="vm:MainWindowViewModel">
+    
+         <Border Background="#FEF3E2">
+        <StackPanel VerticalAlignment="Top">
+
+            <TextBlock Text="FitTrack"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#FA812F"
+                       HorizontalAlignment="Center"
+                       Margin="0 15 0 30"/>
+
+            <Button Content="Add workout" 
+                    Command="{Binding ShowHomePageCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Activity" 
+                    Command="{Binding ShowActivityCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Progress" 
+                    Command="{Binding ShowProgressCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Plan"
+                    Command="{Binding ShowPlanningCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+            
+            <Button Content="Habit Tracking" 
+                    Command="{Binding ShowHabitTrackerCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+            
+            <Button Content="Templates" 
+                    Command="{Binding ShowTemplateCreateCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+    
+            <Button Content="Logout" 
+                    Command="{Binding LogoutCommand}"
+                    HorizontalAlignment="Stretch"
+                    Padding="0"
+                    Margin="0"
+                    Background="#FA812F"
+                    Foreground="White"
+                    FontSize="22"
+                    Height="50"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontWeight="SemiBold"/>
+        </StackPanel>
+    </Border>
+</UserControl>

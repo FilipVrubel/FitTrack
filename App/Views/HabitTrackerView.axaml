@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             x:Class="App.Views.HabitTrackerView"
+             x:DataType="vm:HabitTrackerViewModel">
+
+    <StackPanel Spacing="24" Margin="30">
+        
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="40">
+            <Button Content="←" Command="{Binding PrevMonthCommand}" Width="50" Height="40" FontSize="18"/>
+            <TextBlock Text="{Binding CurrentMonth, StringFormat={}{0:MMMM yyyy}}" 
+                       FontWeight="Bold" FontSize="24" VerticalAlignment="Center"/>
+            <Button Content="→" Command="{Binding NextMonthCommand}" Width="50" Height="40" FontSize="18"/>
+        </StackPanel>
+
+        <!-- Selected Workout -->
+        <TextBlock Text="{Binding SelectedWorkout}" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="#FA812F" 
+                   HorizontalAlignment="Center" />
+        
+        <Button Content="Mark as Done"
+                Command="{Binding MarkAsDoneCommand}"
+                HorizontalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Background="#F3C623"
+                Foreground="Black"
+                FontWeight="Bold"
+                FontSize="16"
+                Padding="10,4"
+                Width="180"
+                Height="44"
+                CornerRadius="10"/>
+
+        <ItemsControl ItemsSource="{Binding Days}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="7" HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Width="40" Height="40"
+                            Margin="2"
+                            Background="{Binding Fill}"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            FontSize="14"
+                            />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+
+    </StackPanel>
+</UserControl>

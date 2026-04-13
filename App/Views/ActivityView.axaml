@@ -1,0 +1,136 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             xmlns:local="clr-namespace:App.ViewModels"
+             xmlns:workout="clr-namespace:App.ViewModels.Workout"
+             xmlns:models="clr-namespace:App.Models"
+             mc:Ignorable="d"
+             x:Class="App.Views.ActivityView"
+             x:DataType="vm:ActivityViewModel">
+
+<Grid ColumnDefinitions="1*, 2*" Margin="20">
+    
+    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <TextBlock Text="Activity"
+                   HorizontalAlignment="Center"
+                   FontSize="36"
+                   FontWeight="Bold"
+                   Foreground="#333"
+                   Margin="0,20,0,40" />
+        
+        <StackPanel Orientation="Vertical" Spacing="20" HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <ComboBox Width="250"
+                      FontSize="18"
+                      Foreground="Black"
+                      SelectedItem="{Binding SelectedWorkoutType}"
+                      ItemsSource="{Binding WorkoutTypes}"
+                      Padding="10"
+                      BorderBrush="#FA812F"
+                      Background="#FEF3E2"
+                      BorderThickness="2"
+                      Margin="0,0,0,20">
+            </ComboBox>
+
+            <ComboBox Width="250"
+                      FontSize="18"
+                      Foreground="Black"
+                      SelectedItem="{Binding SelectedTimePeriod}"
+                      ItemsSource="{Binding TimePeriods}"
+                      Padding="10"
+                      BorderBrush="#FA812F"
+                      Background="#FEF3E2"
+                      BorderThickness="2"
+                      Margin="0,0,0,20">
+            </ComboBox>
+
+            <Button Content="Apply Filters"
+                    Command="{Binding LoadFilteredWorkoutsCommand}"
+                    HorizontalAlignment="Center"
+                    Background="#FFB22C"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    BorderThickness="2"
+                    Padding="15,10"
+                    FontSize="18"
+                    CornerRadius="8"
+                    Margin="0,20,0,20" />
+        </StackPanel>
+    </StackPanel>
+    
+    <ScrollViewer Grid.Column="1" Padding="20">
+        <StackPanel Spacing="20">
+
+            <ItemsControl ItemsSource="{Binding Workouts}">
+                <ItemsControl.DataTemplates>
+                    
+                    <DataTemplate x:DataType="workout:GymWorkoutViewModel">
+                        <Border BorderBrush="#FA812F" Background="#FEF3E2"
+                                BorderThickness="2" CornerRadius="12"
+                                Padding="20" Margin="0,0,0,10">
+                            <StackPanel Spacing="14">
+                                <TextBlock Text="Gym Workout"
+                                           FontWeight="Bold"
+                                           FontSize="28"
+                                           Foreground="#FA812F"/>
+                                <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"
+                                           FontSize="22"
+                                           Foreground="Black"/>
+
+                                <ItemsControl ItemsSource="{Binding Exercises}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:GymSet">
+                                            <Border BorderBrush="#FFB22C" Background="#FFF8E1"
+                                                    BorderThickness="1" CornerRadius="8"
+                                                    Padding="12" Margin="0,6,0,0">
+                                                <StackPanel Spacing="6">
+                                                    <TextBlock Text="{Binding ExerciseName}"
+                                                               FontWeight="SemiBold"
+                                                               FontSize="22"
+                                                               Foreground="#FA812F"/>
+                                                    <TextBlock Text="{Binding Weight, StringFormat='Weight: {0} kg'}"
+                                                               FontSize="20"/>
+                                                    <TextBlock Text="{Binding Reps, StringFormat='Reps: {0}'}"
+                                                               FontSize="20"/>
+                                                    <TextBlock Text="{Binding Sets, StringFormat='Sets: {0}'}"
+                                                               FontSize="20"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+
+                    <DataTemplate x:DataType="workout:RunWorkoutViewModel">
+                        <Border BorderBrush="LightBlue" Background="Azure"
+                                BorderThickness="2" CornerRadius="12"
+                                Padding="20" Margin="0,0,0,10">
+                            <StackPanel Spacing="14">
+                                <TextBlock Text="Run"
+                                           FontWeight="Bold"
+                                           FontSize="28"
+                                           Foreground="DarkBlue"/>
+                                <TextBlock Text="{Binding Date, StringFormat='Date: {0:yyyy-MM-dd}'}"
+                                           FontSize="22"/>
+                                <TextBlock Text="{Binding DistanceKm, StringFormat='Distance: {0} km'}"
+                                           FontSize="20"/>
+                                <TextBlock Text="{Binding Duration, StringFormat='Duration: {0}'}"
+                                           FontSize="20"/>
+                                <TextBlock Text="{Binding Pace, StringFormat='Pace: {0}/km'}"
+                                           FontSize="20"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+
+                </ItemsControl.DataTemplates>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</Grid>
+
+</UserControl>

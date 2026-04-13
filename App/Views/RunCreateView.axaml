@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="App.Views.RunCreateView"
+             xmlns:vm="clr-namespace:App.ViewModels"
+             x:DataType="vm:RunCreateViewModel">
+
+<Grid RowDefinitions="Auto" ColumnDefinitions="2*,3*" Margin="20"
+      VerticalAlignment="Center">
+
+    <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+        <TextBlock Text="Run" FontSize="32" FontWeight="Bold" Foreground="#FA812F" HorizontalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
+            <TextBlock Text="Date:" VerticalAlignment="Center" FontSize="18" Margin="0,0,5,0"/>
+            <TextBlock Text="{Binding CurrentDate, StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center" FontWeight="Bold" FontSize="18"/>
+        </StackPanel>
+        <Button Content="Save Run"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="20"
+                Background="#FFB22C"
+                Foreground="White"
+                Padding="20,10"
+                Margin="10"
+                Command="{Binding SaveRunCommand}" />
+    </StackPanel>
+    
+    <Border Grid.Row="0" Grid.Column="1" BorderBrush="#ddd" BorderThickness="1" Padding="10" CornerRadius="10" Margin="0, 15, 15, 0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Spacing="15">
+                
+                <TextBlock Text="Duration" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding Duration}" FontSize="20" Watermark="hh:mm:ss"/>
+                
+                <TextBlock Text="Distance (in KMs)" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding DistanceKm}" FontSize="20"/>
+                
+                <TextBlock Text="Pace per km" Foreground="#FA812F" FontWeight="Bold" FontSize="20"/>
+                <TextBox Text="{Binding Pace}" FontSize="20" Watermark="mm:ss"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+
+</Grid>
+</UserControl>
